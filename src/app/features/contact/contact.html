@@ -126,6 +126,15 @@
 
       @if (!submitted()) {
         <form class="dm-form" [formGroup]="messageForm" novalidate (ngSubmit)="submitMessage()">
+          <input
+            type="text"
+            formControlName="honey"
+            tabindex="-1"
+            autocomplete="off"
+            class="sr-only"
+            aria-hidden="true"
+          />
+
           <div class="form-grid-2">
             <div class="field-group">
               <label class="field-label" for="dmName">Your name</label>
@@ -211,26 +220,40 @@
           }
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary" appRipple>
-              <span>Prepare Message</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              appRipple
+              [disabled]="sending()"
+              [attr.aria-busy]="sending()"
+            >
+              @if (sending()) {
+                <span class="send-spinner" aria-hidden="true"></span>
+                <span>Sending...</span>
+              } @else {
+                <span>Send Message</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              }
             </button>
-            <a class="btn btn-outlined" appRipple [href]="'mailto:' + profile.email">
-              Open Mail App
-            </a>
+
+            @if (fallbackMailto(); as mailHref) {
+              <a class="btn btn-outlined" appRipple [href]="mailHref">
+                Open Mail App
+              </a>
+            }
           </div>
         </form>
       } @else {
@@ -250,16 +273,13 @@
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </span>
-            <h4 class="success-title">Message ready!</h4>
+            <h4 class="success-title">Message sent!</h4>
           </div>
 
           <p class="success-text">{{ successSummary() }}</p>
 
           <div class="form-actions">
-            <a class="btn btn-primary" appRipple [href]="mailtoHref()">
-              Open in Gmail / Mail app
-            </a>
-            <button class="btn btn-outlined" appRipple type="button" (click)="resetForm()">
+            <button class="btn btn-primary" appRipple type="button" (click)="resetForm()">
               Send another message
             </button>
           </div>

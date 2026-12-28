@@ -234,6 +234,11 @@ textarea:focus-visible {
   &:active {
     transform: scale(0.97);
   }
+
+  &:disabled {
+    opacity: 0.72;
+    cursor: progress;
+  }
 }
 
 .btn-primary {

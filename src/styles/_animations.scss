@@ -69,6 +69,15 @@
   }
 }
 
+.send-spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spinSlow 0.65s linear infinite;
+}
+
 @keyframes folderCloseBounce {
   0% {
     transform: scale(1.05);

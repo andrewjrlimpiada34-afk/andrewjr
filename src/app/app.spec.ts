@@ -374,57 +374,80 @@ describe('Formal Webfolio App', () => {
     expect(document.documentElement.classList.contains('modal-scroll-locked')).toBe(false);
   });
 
-  it('validates and prepares a pre-filled mailto message in the contact form', () => {
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('validates and sends a direct message to Gmail via FormSubmit AJAX', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ success: 'true', message: 'The form was submitted successfully.' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
 
-    const socialAnchors = Array.from(
-      compiled.querySelectorAll<HTMLAnchorElement>('.social-pill')
-    ).map((a) => a.getAttribute('href'));
-    expect(socialAnchors).toContain('https://github.com/andrewjrlimpiada34-afk');
-    expect(socialAnchors).toContain('https://www.linkedin.com/in/andrew-limpiada-3299513b7/');
-    expect(socialAnchors).toContain('https://www.facebook.com/profile.php?id=61592241719106');
+    try {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
 
-    const submitBtn = compiled.querySelector<HTMLButtonElement>('button[type="submit"]');
-    submitBtn?.click();
-    fixture.detectChanges();
+      const socialAnchors = Array.from(
+        compiled.querySelectorAll<HTMLAnchorElement>('.social-pill')
+      ).map((a) => a.getAttribute('href'));
+      expect(socialAnchors).toContain('https://github.com/andrewjrlimpiada34-afk');
+      expect(socialAnchors).toContain('https://www.linkedin.com/in/andrew-limpiada-3299513b7/');
+      expect(socialAnchors).toContain('https://www.facebook.com/profile.php?id=61592241719106');
 
-    expect(compiled.querySelector('.form-error')?.textContent).toContain('Please fill in');
+      const submitBtn = compiled.querySelector<HTMLButtonElement>('button[type="submit"]');
+      submitBtn?.click();
+      fixture.detectChanges();
 
-    const topicSelect = compiled.querySelector<HTMLSelectElement>('#dmTopic')!;
-    expect(topicSelect).toBeTruthy();
-    const optionValues = Array.from(topicSelect.options).map((o) => o.value);
-    expect(optionValues).toContain('Something else');
+      expect(compiled.querySelector('.form-error')?.textContent).toContain('Please fill in');
+      expect(fetchSpy).not.toHaveBeenCalled();
 
-    // Selecting "Something else" reveals optional custom topic input
-    topicSelect.value = 'Something else';
-    topicSelect.dispatchEvent(new Event('change'));
-    fixture.detectChanges();
-    const customInput = compiled.querySelector<HTMLInputElement>('#dmCustomTopic')!;
-    expect(customInput).toBeTruthy();
-    customInput.value = 'Technical Workshop';
-    customInput.dispatchEvent(new Event('input'));
+      const topicSelect = compiled.querySelector<HTMLSelectElement>('#dmTopic')!;
+      expect(topicSelect).toBeTruthy();
+      const optionValues = Array.from(topicSelect.options).map((o) => o.value);
+      expect(optionValues).toContain('Something else');
 
-    const nameInput = compiled.querySelector<HTMLInputElement>('#dmName')!;
-    const emailInput = compiled.querySelector<HTMLInputElement>('#dmEmail')!;
-    const msgInput = compiled.querySelector<HTMLTextAreaElement>('#dmMessage')!;
+      // Selecting "Something else" reveals optional custom topic input
+      topicSelect.value = 'Something else';
+      topicSelect.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      const customInput = compiled.querySelector<HTMLInputElement>('#dmCustomTopic')!;
+      expect(customInput).toBeTruthy();
+      customInput.value = 'Technical Workshop';
+      customInput.dispatchEvent(new Event('input'));
 
-    nameInput.value = 'Juan Dela Cruz';
-    nameInput.dispatchEvent(new Event('input'));
-    emailInput.value = 'juan@example.com';
-    emailInput.dispatchEvent(new Event('input'));
-    msgInput.value = 'Looking to collaborate on an Angular web app.';
-    msgInput.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
+      const nameInput = compiled.querySelector<HTMLInputElement>('#dmName')!;
+      const emailInput = compiled.querySelector<HTMLInputElement>('#dmEmail')!;
+      const msgInput = compiled.querySelector<HTMLTextAreaElement>('#dmMessage')!;
 
-    submitBtn?.click();
-    fixture.detectChanges();
+      nameInput.value = 'Juan Dela Cruz';
+      nameInput.dispatchEvent(new Event('input'));
+      emailInput.value = 'juan@example.com';
+      emailInput.dispatchEvent(new Event('input'));
+      msgInput.value = 'Looking to collaborate on an Angular web app.';
+      msgInput.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
 
-    const successCard = compiled.querySelector('.form-success-card');
-    expect(successCard).toBeTruthy();
-    const mailtoAnchor = successCard?.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
-    expect(mailtoAnchor?.getAttribute('href')).toContain(PROFILE.email);
-    expect(mailtoAnchor?.getAttribute('href')).toContain('Technical%20Workshop');
+      submitBtn?.click();
+      await fixture.whenStable();
+      await Promise.resolve();
+      fixture.detectChanges();
+
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      const [url, init] = fetchSpy.mock.calls[0];
+      expect(url).toBe(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`);
+      const payload = JSON.parse(String(init?.body));
+      expect(payload.name).toBe('Juan Dela Cruz');
+      expect(payload.email).toBe('juan@example.com');
+      expect(payload.topic).toBe('Technical Workshop');
+      expect(payload._replyto).toBe('juan@example.com');
+      expect(payload._captcha).toBe('false');
+
+      const successCard = compiled.querySelector('.form-success-card');
+      expect(successCard).toBeTruthy();
+      expect(successCard?.querySelector('.success-title')?.textContent?.trim()).toBe('Message sent!');
+      expect(successCard?.textContent).toContain(PROFILE.email);
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

@@ -27,10 +27,11 @@ export class ContactComponent {
 
   protected readonly selectedTopic = signal<InquiryTopic>('Web App');
   protected readonly errorMessage = signal('');
+  protected readonly sending = signal(false);
   protected readonly submitted = signal(false);
-  protected readonly mailtoHref = signal(`mailto:${PROFILE.email}`);
+  protected readonly fallbackMailto = signal<string | null>(null);
   protected readonly successSummary = signal(
-    `Your message is pre-filled and ready to send straight to ${PROFILE.email}.`
+    `Your message has been delivered straight to ${PROFILE.email}.`
   );
 
   protected readonly messageForm = this.fb.nonNullable.group({
@@ -39,6 +40,7 @@ export class ContactComponent {
     topic: ['Web App' as InquiryTopic, [Validators.required]],
     customTopic: [''],
     message: ['', [Validators.required]],
+    honey: [''],
   });
 
   constructor() {
@@ -50,6 +52,7 @@ export class ContactComponent {
       this.messageForm.controls.topic.setValue(prefill.topic);
       this.submitted.set(false);
       this.errorMessage.set('');
+      this.fallbackMailto.set(null);
 
       if (prefill.projectTitle) {
         const currentMsg = this.messageForm.controls.message.value.trim();
@@ -67,13 +70,16 @@ export class ContactComponent {
     this.selectedTopic.set(value);
   }
 
-  protected submitMessage(): void {
+  protected async submitMessage(): Promise<void> {
+    if (this.sending()) return;
+
     const name = this.messageForm.controls.name.value.trim();
     const email = this.messageForm.controls.email.value.trim();
     const message = this.messageForm.controls.message.value.trim();
+    const honey = this.messageForm.controls.honey.value.trim();
 
     if (!name || !email || !message) {
-      this.errorMessage.set('Please fill in your name, email, and message before continuing.');
+      this.errorMessage.set('Please fill in your name, email, and message before sending.');
       return;
     }
 
@@ -82,23 +88,86 @@ export class ContactComponent {
       return;
     }
 
-    this.errorMessage.set('');
-
     const rawTopic = this.messageForm.controls.topic.value;
     const custom = this.messageForm.controls.customTopic.value.trim();
     const topicLabel = rawTopic === 'Something else' && custom ? custom : rawTopic;
+
+    // Silent honeypot guard against automated spam bots
+    if (honey) {
+      this.submitted.set(true);
+      return;
+    }
 
     const subject = encodeURIComponent(`[Webfolio · ${topicLabel}] Message from ${name}`);
     const body = encodeURIComponent(
       `Hi Andrew,\n\n${message}\n\n---\nFrom: ${name}\nReply-to: ${email}\nTopic: ${topicLabel}`
     );
+    const mailtoFallback = `mailto:${this.profile.email}?subject=${subject}&body=${body}`;
 
-    this.mailtoHref.set(`mailto:${this.profile.email}?subject=${subject}&body=${body}`);
-    this.successSummary.set(
-      `Ready to send your "${topicLabel}" message from ${name} straight to ${this.profile.email}.`
-    );
-    this.submitted.set(true);
-    this.snackbar.show('Message ready to send!');
+    this.errorMessage.set('');
+    this.fallbackMailto.set(null);
+    this.sending.set(true);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(this.profile.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            topic: topicLabel,
+            message,
+            _subject: `[Webfolio · ${topicLabel}] Message from ${name}`,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: '',
+          }),
+        }
+      );
+
+      const data = (await response.json().catch(() => ({}))) as {
+        success?: boolean | string;
+        message?: string;
+      };
+
+      if (response.ok && (data.success === true || data.success === 'true')) {
+        this.successSummary.set(
+          `Your "${topicLabel}" message has been sent directly to ${this.profile.email}. Thanks for reaching out, ${name}!`
+        );
+        this.submitted.set(true);
+        this.snackbar.show('Message sent!');
+        return;
+      }
+
+      if (typeof data.message === 'string' && /activat/i.test(data.message)) {
+        this.errorMessage.set(
+          `First-time setup: an activation email was sent to ${this.profile.email}. Click "Activate Form" in Gmail once to enable direct delivery.`
+        );
+        this.fallbackMailto.set(mailtoFallback);
+        this.snackbar.show('Check Gmail to activate form once');
+        return;
+      }
+
+      this.errorMessage.set(
+        'Unable to send right now. Please try again or use your mail app below.'
+      );
+      this.fallbackMailto.set(mailtoFallback);
+      this.snackbar.show('Could not send message — please retry.');
+    } catch {
+      this.errorMessage.set(
+        'Network issue while sending. Please try again or send via your mail app below.'
+      );
+      this.fallbackMailto.set(mailtoFallback);
+      this.snackbar.show('Network error — please retry.');
+    } finally {
+      this.sending.set(false);
+    }
   }
 
   protected resetForm(): void {
@@ -108,9 +177,11 @@ export class ContactComponent {
       topic: 'Web App',
       customTopic: '',
       message: '',
+      honey: '',
     });
     this.selectedTopic.set('Web App');
     this.errorMessage.set('');
+    this.fallbackMailto.set(null);
     this.submitted.set(false);
   }
 
