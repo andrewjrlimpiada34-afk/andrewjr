@@ -27,14 +27,28 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build production Angular bundle
-        run: npm run build
+        run: |
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          if [ -n "$BASE_PATH" ]; then
+            npx ng build --base-href "${BASE_PATH}/"
+          else
+            npx ng build --base-href "/"
+          fi
 
-      - name: Add SPA fallback for GitHub Pages
-        run: cp dist/webfolio/browser/index.html dist/webfolio/browser/404.html
+      - name: Add SPA fallback and .nojekyll for GitHub Pages
+        run: |
+          cp dist/webfolio/browser/index.html dist/webfolio/browser/404.html
+          touch dist/webfolio/browser/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
