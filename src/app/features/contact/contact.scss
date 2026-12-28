@@ -252,12 +252,6 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 315px) {
-  .social-row {
-    flex-wrap: wrap;
-  }
-}
-
 @media (max-width: 420px) {
   .form-actions .btn {
     width: 100%;
