@@ -1,0 +1,547 @@
+/* Organically scattered candid Polaroids framing Process + Mobile Circle Carousel + Shared Focused Popup */
+
+.process-scatter-layer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  margin-top: 1.65rem;
+  padding-inline: 0.5rem;
+}
+
+.scatter-polaroid {
+  width: clamp(102px, 27vw, 134px);
+  padding: 5px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid rgba(32, 33, 36, 0.12);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translate3d(var(--enter-x, 0px), var(--enter-y, 34px), 0) scale(0.76)
+    rotate(calc(var(--tilt, 0deg) * 1.9));
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    box-shadow 260ms var(--ease-m3);
+}
+
+.scatter-slot-0 {
+  --enter-x: -28px;
+  --enter-y: 26px;
+  --rest-y: -8px;
+}
+.scatter-slot-1 {
+  --enter-x: 28px;
+  --enter-y: 22px;
+  --rest-y: 12px;
+}
+.scatter-slot-2 {
+  --enter-x: -24px;
+  --enter-y: 36px;
+  --rest-y: 8px;
+}
+.scatter-slot-3 {
+  --enter-x: 32px;
+  --enter-y: 32px;
+  --rest-y: -10px;
+}
+.scatter-slot-4 {
+  --enter-x: -18px;
+  --enter-y: 28px;
+  --rest-y: 6px;
+}
+.scatter-slot-5 {
+  --enter-x: 20px;
+  --enter-y: 28px;
+  --rest-y: -6px;
+}
+.scatter-slot-6 {
+  --enter-x: -16px;
+  --enter-y: 30px;
+  --rest-y: 10px;
+}
+.scatter-slot-7 {
+  --enter-x: 16px;
+  --enter-y: 30px;
+  --rest-y: -8px;
+}
+
+.process-section.photos-entered .scatter-polaroid {
+  opacity: 1;
+  transform: translate3d(0, var(--rest-y, 0px), 0) scale(1) rotate(var(--tilt, 0deg));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-section.photos-entered .scatter-polaroid:hover {
+    transition-delay: 0ms;
+    transform: translate3d(0, calc(var(--rest-y, 0px) - 6px), 0) scale(1.08) rotate(0deg);
+    z-index: 6;
+  }
+}
+
+@media (min-width: 900px) {
+  .process-scatter-layer {
+    justify-content: space-between;
+    max-width: 960px;
+    margin-inline: auto;
+    margin-top: 2rem;
+    padding-inline: 1.25rem;
+    min-height: 140px;
+  }
+
+  .scatter-polaroid {
+    width: clamp(118px, 11vw, 144px);
+  }
+
+  .scatter-slot-0 {
+    --rest-y: -18px;
+  }
+  .scatter-slot-1 {
+    --rest-y: 16px;
+  }
+  .scatter-slot-2 {
+    --rest-y: -10px;
+  }
+  .scatter-slot-3 {
+    --rest-y: 20px;
+  }
+}
+
+/* Desktop wide mode (>= 1220px): Polaroids sit strictly outside the 760px Process card with zero overlap */
+@media (min-width: 1220px) {
+  .process-scatter-layer {
+    position: absolute;
+    inset: -14px 0 -122px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .scatter-polaroid {
+    position: absolute;
+    width: 132px;
+    pointer-events: auto;
+  }
+
+  .scatter-slot-0 {
+    top: 2px;
+    right: 2.5%;
+    --enter-x: 42px;
+    --enter-y: -24px;
+    --rest-y: 0px;
+  }
+
+  .scatter-slot-1 {
+    top: 38%;
+    left: 2%;
+    --enter-x: -48px;
+    --enter-y: 16px;
+    --rest-y: 0px;
+  }
+
+  .scatter-slot-2 {
+    bottom: 4px;
+    left: 16%;
+    --enter-x: -36px;
+    --enter-y: 42px;
+    --rest-y: 0px;
+  }
+
+  .scatter-slot-3 {
+    bottom: 0;
+    right: 6%;
+    --enter-x: 48px;
+    --enter-y: 36px;
+    --rest-y: 0px;
+  }
+
+  /* Extra scatter slots automatically accommodate future photos (#5..#8) */
+  .scatter-slot-4 {
+    top: -4px;
+    left: 3%;
+  }
+  .scatter-slot-5 {
+    top: 42%;
+    right: 2%;
+  }
+  .scatter-slot-6 {
+    bottom: 6px;
+    left: 44%;
+  }
+  .scatter-slot-7 {
+    top: 10px;
+    right: 17%;
+  }
+}
+
+/* ==========================================================================
+   MOBILE CIRCULAR PROCESS STEP CAROUSEL (< 768px)
+   ========================================================================== */
+.process-mobile-carousel {
+  display: block;
+}
+
+.process-desktop-card {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .process-mobile-carousel {
+    display: none;
+  }
+
+  .process-desktop-card {
+    display: block;
+  }
+}
+
+.circle-carousel-shell {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 0.5rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.circle-steps-track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0.4rem 24% 0.55rem;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.circle-step-slide {
+  flex: 0 0 52%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  justify-content: center;
+  opacity: 0.52;
+  transform: scale(0.86);
+  transition: transform 300ms var(--ease-m3), opacity 260ms var(--ease-m3);
+
+  &.is-centered {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.circle-step-trigger {
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 22px;
+}
+
+.circle-step-orb {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast);
+}
+
+.circle-step-trigger:active .circle-step-orb {
+  transform: scale(0.94);
+}
+
+.circle-step-trigger[data-color='blue'] .circle-step-orb {
+  background: var(--g-blue-tonal);
+  border-color: var(--g-blue);
+  color: var(--g-blue-on-tonal);
+}
+.circle-step-trigger[data-color='red'] .circle-step-orb {
+  background: var(--g-red-tonal);
+  border-color: var(--g-red);
+  color: var(--g-red-on-tonal);
+}
+.circle-step-trigger[data-color='yellow'] .circle-step-orb {
+  background: var(--g-yellow-tonal);
+  border-color: var(--g-yellow);
+  color: var(--g-yellow-on-tonal);
+}
+.circle-step-trigger[data-color='teal'] .circle-step-orb {
+  background: var(--g-teal-tonal);
+  border-color: var(--g-teal);
+  color: var(--g-teal-on-tonal);
+}
+.circle-step-trigger[data-color='green'] .circle-step-orb {
+  background: var(--g-green-tonal);
+  border-color: var(--g-green);
+  color: var(--g-green-on-tonal);
+}
+
+.circle-step-num {
+  font: 700 1.35rem 'Roboto Mono', monospace;
+}
+
+.circle-step-title {
+  font: 700 1rem 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-primary);
+}
+
+.circle-step-hint {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+.circle-nav-btn {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  &:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  &--prev {
+    left: 10px;
+  }
+
+  &--next {
+    right: 10px;
+  }
+}
+
+.circle-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.circle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: width 260ms var(--ease-m3), background-color var(--dur-fast);
+
+  &.active {
+    width: 22px;
+    background: var(--text-secondary);
+  }
+}
+
+/* ==========================================================================
+   SHARED FOCUSED POPUP MODAL (Backdrop Blur + Scroll Lock + Close Button)
+   Used by Process Step Popup & Skill Detail Popup
+   ========================================================================== */
+.focused-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: var(--scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-m3);
+
+  &.open {
+    opacity: 1;
+    pointer-events: auto;
+
+    .focused-popup-card {
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+.focused-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: clamp(1.35rem, 3.5vw, 1.85rem);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transform: translateY(16px) scale(0.95);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popup-close-icon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  background: var(--surface-container);
+  border: 1px solid var(--border);
+}
+
+.popup-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-right: 2.5rem;
+}
+
+.popup-step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.82rem 'Roboto Mono', monospace;
+  color: #fff;
+
+  &[data-color='blue'] {
+    background: #4285f4;
+  }
+  &[data-color='red'] {
+    background: #ea4335;
+  }
+  &[data-color='yellow'] {
+    background: #fbbc04;
+    color: #202124;
+  }
+  &[data-color='teal'] {
+    background: #00897b;
+  }
+  &[data-color='green'] {
+    background: #34a853;
+  }
+}
+
+.popup-step-title {
+  font-size: clamp(1.18rem, 3.2vw, 1.4rem);
+}
+
+.popup-step-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.popup-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.popup-arrow-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.popup-close-btn {
+  min-height: 40px;
+  padding: 0.5rem 1.15rem;
+}
+
+.skill-popup-card {
+  max-width: 600px;
+}
+
+.skill-popup-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.skill-popup-visual {
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+
+  img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+  }
+}
+
+.skill-popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.skill-popup-title {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+}
+
+.skill-popup-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.skill-used-label {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .skill-popup-layout {
+    grid-template-columns: 190px 1fr;
+    gap: 1.5rem;
+  }
+
+  .skill-popup-visual {
+    aspect-ratio: 1 / 1;
+  }
+}

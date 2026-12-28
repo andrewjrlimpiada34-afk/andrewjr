@@ -1,0 +1,191 @@
+<section id="about" class="section container" aria-labelledby="aboutHeading">
+  <div class="section-header section-header--spaced" appScrollReveal>
+    <span class="eyebrow-pill">
+      <span class="dot" style="background: #34a853" aria-hidden="true"></span>
+      About
+    </span>
+    <h2 id="aboutHeading" class="section-title">Hardware roots, modern web craft</h2>
+  </div>
+
+  <!-- Balanced Profile & Credentials Card -->
+  <article class="about-profile-card" appScrollReveal>
+    <div class="about-bio-col">
+      <h3 class="about-card-title">{{ profile.fullName }}</h3>
+      <p class="about-card-bio">{{ profile.aboutSummary }}</p>
+    </div>
+
+    <dl class="stats-grid" aria-label="Academic and professional profile">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-box">
+          <div class="stat-copy">
+            <dt class="stat-label">{{ stat.label }}</dt>
+            <dd class="stat-val">{{ stat.value }}</dd>
+          </div>
+          <img
+            class="stat-logo"
+            [class.stat-logo--map]="stat.logoTone === 'map'"
+            [src]="stat.logoSrc"
+            [alt]="stat.logoAlt"
+            width="34"
+            height="34"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      }
+    </dl>
+  </article>
+
+  <!-- Continuous Logo Marquee Skills Ribbon (Click any skill logo for focused popup) -->
+  <div class="skills-showcase-block" appScrollReveal>
+    <div class="skills-header-row">
+      <h3 class="capabilities-heading">Core Capabilities &amp; Stack</h3>
+      <span class="mono skills-hint">Tap any logo to inspect</span>
+    </div>
+
+    <div
+      class="skills-marquee-viewport"
+      [class.is-paused]="activeSkill() !== null"
+      aria-label="Core technical skills"
+    >
+      <div class="skills-marquee-track">
+        <!-- Primary interactive track -->
+        <div class="skills-marquee-group" role="list">
+          @for (skill of skills; track skill.id; let idx = $index) {
+            <button
+              type="button"
+              role="listitem"
+              class="skill-logo-card"
+              appRipple
+              [attr.aria-label]="'Inspect ' + skill.name + ' (' + skill.category + ')'"
+              (click)="openSkill(idx)"
+            >
+              <div class="skill-logo-stage" [class]="skill.tone">
+                <img
+                  [src]="skill.logoSrc"
+                  [alt]="skill.name + ' logo'"
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="skill-card-meta">
+                <span class="skill-card-name">{{ skill.name }}</span>
+                <span class="skill-card-cat">{{ skill.category }}</span>
+              </div>
+            </button>
+          }
+        </div>
+
+        <!-- Seamless loop clone -->
+        <div class="skills-marquee-group" aria-hidden="true">
+          @for (skill of skills; track skill.id + '-dup'; let idx = $index) {
+            <button
+              type="button"
+              tabindex="-1"
+              class="skill-logo-card"
+              appRipple
+              (click)="openSkill(idx)"
+            >
+              <div class="skill-logo-stage" [class]="skill.tone">
+                <img
+                  [src]="skill.logoSrc"
+                  alt=""
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="skill-card-meta">
+                <span class="skill-card-name">{{ skill.name }}</span>
+                <span class="skill-card-cat">{{ skill.category }}</span>
+              </div>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Focused Backdrop Skill Detail Popup (Matches screen-recording modal + locks scroll) -->
+<div
+  class="focused-popup-backdrop"
+  [class.open]="activeSkill() !== null"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="skillPopupTitle"
+  [attr.aria-hidden]="activeSkill() === null"
+  (click)="onBackdropClick($event)"
+>
+  <div class="focused-popup-card skill-popup-card">
+    <button
+      #skillPopupClose
+      type="button"
+      class="icon-btn popup-close-icon"
+      appRipple
+      aria-label="Close skill details"
+      (click)="closeSkillPopup()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    @if (activeSkill(); as skill) {
+      <div class="skill-popup-layout">
+        <div class="skill-popup-visual" [class]="skill.tone">
+          <img [src]="skill.logoSrc" [alt]="skill.name + ' logo'" width="84" height="84" />
+        </div>
+
+        <div class="skill-popup-body">
+          <span class="eyebrow-pill">{{ skill.category }}</span>
+          <h3 id="skillPopupTitle" class="skill-popup-title">{{ skill.name }}</h3>
+          <p class="popup-step-desc">{{ skill.summary }}</p>
+
+          <div class="skill-popup-projects">
+            <span class="mono skill-used-label">Applied in</span>
+            <div class="tag-row">
+              @for (proj of skill.projects; track proj) {
+                <span class="mono-tag">{{ proj }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="popup-nav-footer">
+            <div class="popup-arrow-group">
+              <button
+                type="button"
+                class="icon-btn"
+                appRipple
+                aria-label="Previous skill"
+                (click)="stepSkill(-1)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn"
+                appRipple
+                aria-label="Next skill"
+                (click)="stepSkill(1)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-outlined popup-close-btn" appRipple (click)="closeSkillPopup()">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

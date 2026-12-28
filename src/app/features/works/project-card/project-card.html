@@ -1,0 +1,34 @@
+<button
+  type="button"
+  class="project-card"
+  appRipple
+  [class.is-tucking]="tucking()"
+  [style.--emerge-delay]="emergeDelay()"
+  [style.--emerge-rot]="emergeRot()"
+  [attr.aria-label]="'Open details for ' + project().title"
+  (click)="selected.emit(project())"
+>
+  <div
+    class="project-thumb"
+    [class]="project().tone"
+    [class.is-framed]="project().mediaFit === 'framed'"
+    [class.is-cover]="project().mediaFit === 'cover'"
+  >
+    <img [src]="project().artworkSrc" [alt]="project().artworkAlt" loading="lazy" decoding="async" />
+  </div>
+
+  <div class="project-body">
+    <div class="project-meta-row">
+      <span class="cat-badge">{{ project().category }}</span>
+      <span class="mono project-year">{{ project().year }}</span>
+    </div>
+
+    <h4 class="project-title">{{ project().title }}</h4>
+    <p class="project-summary">{{ project().summary }}</p>
+
+    <div class="project-card-foot">
+      <span class="mono project-primary-tag">{{ project().tags[0] }}</span>
+      <span class="view-link">View details →</span>
+    </div>
+  </div>
+</button>

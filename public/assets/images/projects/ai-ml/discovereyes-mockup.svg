@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#161920"/>
+  <rect x="18" y="18" width="604" height="364" rx="14" fill="#1E232D" stroke="#2F3744" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="34" y="34" width="164" height="26" rx="13" fill="#252C37" stroke="#364152"/>
+  <circle cx="50" cy="47" r="4.5" fill="#EA4335"/>
+  <text x="62" y="51" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600">DiscoverEyes · Vision AI</text>
+
+  <rect x="466" y="34" width="140" height="26" rx="13" fill="#EA4335" fill-opacity="0.18" stroke="#EA4335" stroke-opacity="0.5"/>
+  <text x="536" y="51" text-anchor="middle" fill="#F28B82" font-family="Roboto Mono, monospace" font-size="10" font-weight="600">AI VISION MOCKUP</text>
+
+  <!-- Main Vision Viewport -->
+  <rect x="38" y="78" width="360" height="282" rx="16" fill="#12161D" stroke="#333D4E" stroke-width="1.5"/>
+
+  <!-- Viewfinder Corner Brackets -->
+  <path d="M68 122 V104 H86" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M350 104 H368 V122" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M368 316 V334 H350" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 334 H68 V316" stroke="#4285F4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Stylized AI Eye / Reticle -->
+  <path d="M98 219 C136 164 176 146 218 146 C260 146 300 164 338 219 C300 274 260 292 218 292 C176 292 136 274 98 219 Z" fill="#4285F4" fill-opacity="0.1" stroke="#8AB4F8" stroke-width="2.5"/>
+  <circle cx="218" cy="219" r="56" stroke="#34A853" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="218" cy="219" r="36" fill="#4285F4" fill-opacity="0.22" stroke="#4285F4" stroke-width="2.5"/>
+  <circle cx="218" cy="219" r="15" fill="#E8EAED"/>
+  <circle cx="224" cy="213" r="4.5" fill="#12161D"/>
+
+  <!-- Scan Line -->
+  <line x1="88" y1="219" x2="348" y2="219" stroke="#FBBC04" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/>
+
+  <!-- Detection Bounding Tag inside Viewport -->
+  <rect x="148" y="304" width="140" height="24" rx="12" fill="#34A853" fill-opacity="0.2" stroke="#34A853"/>
+  <text x="218" y="320" text-anchor="middle" fill="#81C995" font-family="Roboto Mono, monospace" font-size="10" font-weight="600">DETECTION · 98.4%</text>
+
+  <!-- Right Side: Inference & Telemetry Cards -->
+  <rect x="414" y="78" width="188" height="86" rx="14" fill="#151920" stroke="#2F3744"/>
+  <text x="430" y="100" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="9">ACTIVE PIPELINE</text>
+  <text x="430" y="122" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">DiscoverEyes ML</text>
+  <text x="430" y="142" fill="#81C995" font-family="Roboto Mono, monospace" font-size="10">● Real-time Inference</text>
+
+  <rect x="414" y="176" width="188" height="90" rx="14" fill="#151920" stroke="#2F3744"/>
+  <text x="430" y="198" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="9">CONFIDENCE SCORES</text>
+  <text x="430" y="218" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="10">Visual Feature Match</text>
+  <rect x="430" y="224" width="154" height="6" rx="3" fill="#252D3A"/>
+  <rect x="430" y="224" width="140" height="6" rx="3" fill="#4285F4"/>
+  <text x="430" y="246" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="10">Frame Stability</text>
+  <rect x="430" y="252" width="154" height="6" rx="3" fill="#252D3A"/>
+  <rect x="430" y="252" width="128" height="6" rx="3" fill="#34A853"/>
+
+  <rect x="414" y="278" width="188" height="82" rx="14" fill="#151920" stroke="#2F3744"/>
+  <text x="430" y="300" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="9">STACK MODULES</text>
+  <rect x="430" y="312" width="66" height="22" rx="11" fill="#4285F4" fill-opacity="0.18"/>
+  <text x="463" y="326" text-anchor="middle" fill="#8AB4F8" font-family="Roboto Mono, monospace" font-size="9.5">Python</text>
+  <rect x="504" y="312" width="76" height="22" rx="11" fill="#FBBC04" fill-opacity="0.18"/>
+  <text x="542" y="326" text-anchor="middle" fill="#FDD663" font-family="Roboto Mono, monospace" font-size="9.5">OpenCV</text>
+</svg>

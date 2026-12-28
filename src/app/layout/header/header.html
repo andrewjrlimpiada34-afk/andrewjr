@@ -1,0 +1,129 @@
+<!-- Segmented 4-Color Scroll Progress Bar -->
+<div class="scroll-progress-track" aria-hidden="true">
+  <div class="scroll-progress-fill" [style.width.%]="scroll.scrollProgress()"></div>
+</div>
+
+<!-- Morphing Top Bar:
+     At top-most: Brand pinned top-left corner, Scroll-down Chevron Notch centered, Theme toggle pinned top-right corner.
+     On scroll: Smoothly converges & morphs into the unified floating glassmorphic pill navbar. -->
+<header
+  class="site-header"
+  [class.is-top]="!scroll.isScrolled()"
+  [class.scrolled]="scroll.isScrolled()"
+>
+  <div class="header-pill-shell">
+    <!-- Top-left corner brand capsule (morphs seamlessly into pill left slot) -->
+    <a
+      href="#home"
+      class="brand brand-capsule"
+      [attr.aria-label]="profile.fullName + ' Home'"
+      (click)="navigateTo($event, 'home')"
+    >
+      <span class="brand-mark" aria-hidden="true">
+        <span class="bm-1"></span>
+        <span class="bm-2"></span>
+        <span class="bm-3"></span>
+        <span class="bm-4"></span>
+      </span>
+      <span class="brand-name-short">{{ profile.shortName }}</span>
+      <span class="brand-name-full">{{ profile.fullName }}</span>
+    </a>
+
+    <!-- Top-Center Compressed Chevron Notch (visible at top-most, morphs out on scroll) -->
+    <button
+      type="button"
+      class="scroll-notch-btn"
+      appRipple
+      aria-label="Scroll down to explore"
+      title="Scroll down to explore"
+      [attr.tabindex]="scroll.isScrolled() ? -1 : 0"
+      [attr.aria-hidden]="scroll.isScrolled()"
+      (click)="scrollDownFromNotch()"
+    >
+      <svg
+        class="notch-chevron"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+
+    <!-- Full Desktop Navigation Pill (expands smoothly on scroll) -->
+    <nav
+      class="desktop-nav"
+      #desktopNav
+      aria-label="Primary navigation"
+      [attr.aria-hidden]="!scroll.isScrolled()"
+    >
+      <div
+        class="nav-pill-indicator"
+        [class.ready]="indicatorReady()"
+        [style.width.px]="indicatorWidth()"
+        [style.transform]="'translateX(' + indicatorLeft() + 'px)'"
+        aria-hidden="true"
+      ></div>
+
+      @for (item of navItems; track item.id) {
+        <a
+          #navLink
+          [href]="'#' + item.id"
+          [attr.data-section]="item.id"
+          [attr.tabindex]="scroll.isScrolled() ? 0 : -1"
+          [class.active]="scroll.activeSection() === item.id"
+          [attr.aria-current]="scroll.activeSection() === item.id ? 'page' : null"
+          (click)="navigateTo($event, item.id)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- Top-right corner theme toggle capsule (morphs seamlessly into pill right slot) -->
+    <div class="theme-capsule">
+      <button
+        class="icon-btn"
+        appRipple
+        type="button"
+        aria-label="Toggle light and dark theme"
+        [attr.aria-pressed]="theme.isDark()"
+        title="Toggle theme"
+        (click)="theme.toggle()"
+      >
+        @if (theme.isDark()) {
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            />
+          </svg>
+        } @else {
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,222 @@
+<section id="works" class="section container" aria-label="Works">
+  <!-- Subsection 1: Highlights (Auto-playing videos pause on scroll; non-clickable titled cards) -->
+  <app-highlights-carousel [items]="highlights" />
+
+  <!-- Subsection 2: Organized by Category (Bare floating Google folders) -->
+  <div class="section-header-row" appScrollReveal>
+    <div class="section-header">
+      <span class="eyebrow-pill">
+        <span class="dot" style="background: #4285f4" aria-hidden="true"></span>
+        Works · Archive
+      </span>
+      <h2 id="worksHeading" class="section-title">Organized by category</h2>
+      <p class="section-subtitle">
+        Tap any folder directly to peel it open and browse projects inside.
+      </p>
+    </div>
+
+    <div class="status-chip">
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>{{ folders.length }} folders · {{ totalProjects }} projects</span>
+    </div>
+  </div>
+
+  <div class="works-stage">
+    <!-- BARE FLOATING FOLDERS: Mobile centered carousel (< 620px) / Desktop 2x2 grid (>= 620px) -->
+    <div
+      class="folders-showcase"
+      [class.is-hidden]="gridHidden()"
+      [class.is-leaving]="gridLeaving()"
+    >
+      <div
+        #foldersTrack
+        class="folders-grid"
+        appScrollReveal
+        role="list"
+        aria-label="Project category folders"
+        (scroll)="onFoldersTrackScroll()"
+      >
+        @for (folder of folders; track folder.id; let idx = $index) {
+          <div
+            #folderSlide
+            class="folder-slide"
+            [class.is-mobile-active]="mobileFolderIndex() === idx"
+            role="listitem"
+          >
+            <app-folder-tile
+              [folder]="folder"
+              [isOpening]="openingFolderId() === folder.id"
+              [isSiblingFade]="openingFolderId() !== null && openingFolderId() !== folder.id"
+              [isClosingBounce]="closingBounceId() === folder.id"
+              (opened)="onFolderTileOpen($event, idx)"
+            />
+          </div>
+        }
+      </div>
+
+      <!-- Mobile-only floating prev/next arrows & subtle neutral-shadow dots -->
+      <button
+        type="button"
+        class="folder-carousel-arrow folder-carousel-arrow--prev"
+        appRipple
+        aria-label="Previous category folder"
+        [disabled]="!canPrevFolder()"
+        (click)="stepMobileFolder(-1)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="folder-carousel-arrow folder-carousel-arrow--next"
+        appRipple
+        aria-label="Next category folder"
+        [disabled]="!canNextFolder()"
+        (click)="stepMobileFolder(1)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
+      <div class="folder-carousel-dots" role="tablist" aria-label="Select category folder">
+        @for (folder of folders; track folder.id; let idx = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="folder-carousel-dot"
+            [class.active]="mobileFolderIndex() === idx"
+            [attr.aria-selected]="mobileFolderIndex() === idx"
+            [attr.aria-label]="'Center ' + folder.title + ' folder'"
+            (click)="scrollToMobileFolder(idx)"
+          ></button>
+        }
+      </div>
+    </div>
+
+    <!-- OPENED FOLDER BROWSER (Single active folder with in-folder Filter chips; Back returns to All Folders) -->
+    <div
+      class="opened-folder-panel"
+      [class.is-visible]="panelVisible()"
+      [class.is-active]="panelActive()"
+      [class.is-closing]="panelClosing()"
+      aria-live="polite"
+    >
+      @if (activeFolder(); as folder) {
+        <div class="folder-toolbar">
+          <div class="toolbar-left">
+            <button class="back-pill-btn" appRipple type="button" (click)="closeFolder()">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>All Folders</span>
+            </button>
+
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">
+                <span
+                  class="folder-color-dot"
+                  [style.background-color]="folder.dotColor"
+                  aria-hidden="true"
+                ></span>
+                <span>{{ folder.title }}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="filter-bar" role="group" [attr.aria-label]="'Filter ' + folder.title + ' projects'">
+            <span class="filter-label" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+              </svg>
+              <span>Filter</span>
+            </span>
+
+            <div class="filter-chips">
+              @for (filter of folderFilters(); track filter) {
+                <button
+                  type="button"
+                  class="filter-chip"
+                  appRipple
+                  [class.active]="activeFilter() === filter"
+                  [attr.aria-pressed]="activeFilter() === filter"
+                  (click)="setFilter(filter)"
+                >
+                  {{ filter }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="category-note-banner">
+          <p class="category-note-text">
+            {{ folder.note }}
+            <span class="mono filter-count">
+              · {{ filteredProjects().length }}
+              {{ filteredProjects().length === 1 ? 'project' : 'projects' }}
+            </span>
+          </p>
+          <div class="tag-row">
+            @for (tag of folder.tags; track $index) {
+              <span class="mono-tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          @for (project of filteredProjects(); track project.id; let idx = $index) {
+            <app-project-card
+              [project]="project"
+              [index]="idx"
+              [tucking]="cardsTucking()"
+              (selected)="openProjectModal($event)"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-project-modal
+  [project]="selectedProject()"
+  [folderTitle]="activeFolder()?.title ?? ''"
+  [inquiryTopic]="activeFolder()?.defaultTopic ?? 'Web App'"
+  (closed)="closeProjectModal()"
+  (inquire)="handleProjectInquiry($event)"
+/>

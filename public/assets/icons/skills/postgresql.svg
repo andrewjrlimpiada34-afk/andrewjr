@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <ellipse cx="32" cy="17" rx="19" ry="7.5" fill="#336791" stroke="#8AB4F8" stroke-width="2"/>
+  <path d="M13 17V45C13 49.1 21.5 52.5 32 52.5C42.5 52.5 51 49.1 51 45V17" fill="#336791" fill-opacity="0.88" stroke="#8AB4F8" stroke-width="2"/>
+  <path d="M13 27C13 31.1 21.5 34.5 32 34.5C42.5 34.5 51 31.1 51 27" stroke="#8AB4F8" stroke-width="1.8"/>
+  <path d="M13 36.5C13 40.6 21.5 44 32 44C42.5 44 51 40.6 51 36.5" stroke="#8AB4F8" stroke-width="1.8"/>
+  <text x="32" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Roboto Mono, monospace" font-size="9" font-weight="700">PG</text>
+</svg>

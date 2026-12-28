@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#181C22"/>
+  <rect x="18" y="18" width="604" height="364" rx="14" fill="#1F242D" stroke="#2F3744" stroke-width="1.5"/>
+
+  <!-- Top Status Bar -->
+  <rect x="34" y="34" width="150" height="26" rx="13" fill="#252C37" stroke="#364152"/>
+  <circle cx="50" cy="47" r="4.5" fill="#34A853"/>
+  <text x="62" y="51" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600">LabCab · Smart Cabinet</text>
+
+  <rect x="470" y="34" width="136" height="26" rx="13" fill="#4285F4" fill-opacity="0.18" stroke="#4285F4" stroke-opacity="0.5"/>
+  <text x="538" y="51" text-anchor="middle" fill="#8AB4F8" font-family="Roboto Mono, monospace" font-size="10" font-weight="600">HARDWARE MOCKUP</text>
+
+  <!-- Main Smart Cabinet Enclosure -->
+  <rect x="46" y="78" width="328" height="280" rx="16" fill="#151920" stroke="#3C4657" stroke-width="2"/>
+  <!-- Overhead Camera & LED Rail -->
+  <rect x="66" y="92" width="288" height="14" rx="7" fill="#252D3A"/>
+  <circle cx="138" cy="99" r="4" fill="#4285F4"/>
+  <circle cx="210" cy="99" r="4" fill="#34A853"/>
+  <circle cx="282" cy="99" r="4" fill="#4285F4"/>
+
+  <!-- Bay 1: Top Glass Shelf with Beakers & Funnels -->
+  <rect x="64" y="116" width="292" height="106" rx="10" fill="#1D232D" stroke="#2E3746"/>
+  <line x1="64" y1="204" x2="356" y2="204" stroke="#394456" stroke-width="2"/>
+  <!-- Beakers -->
+  <rect x="86" y="152" width="34" height="50" rx="5" fill="#4285F4" fill-opacity="0.22" stroke="#8AB4F8" stroke-width="2"/>
+  <line x1="94" y1="168" x2="108" y2="168" stroke="#8AB4F8" stroke-width="1.5"/>
+  <line x1="94" y1="180" x2="104" y2="180" stroke="#8AB4F8" stroke-width="1.5"/>
+  <rect x="132" y="160" width="30" height="42" rx="5" fill="#4285F4" fill-opacity="0.22" stroke="#8AB4F8" stroke-width="2"/>
+  <!-- Erlenmeyer Flask -->
+  <path d="M196 146 H214 V162 L228 198 C229 200 227 202 225 202 H185 C183 202 181 200 182 198 L196 162 Z" fill="#34A853" fill-opacity="0.22" stroke="#81C995" stroke-width="2"/>
+  <!-- Funnel -->
+  <path d="M250 156 H292 L275 182 V202 H267 V182 Z" fill="#FBBC04" fill-opacity="0.22" stroke="#FDD663" stroke-width="2"/>
+  <!-- Stirring Rods -->
+  <line x1="314" y1="146" x2="314" y2="202" stroke="#E8EAED" stroke-width="3" stroke-linecap="round"/>
+  <line x1="326" y1="146" x2="326" y2="202" stroke="#E8EAED" stroke-width="3" stroke-linecap="round"/>
+  <line x1="338" y1="146" x2="338" y2="202" stroke="#E8EAED" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Bay 2: Lower Shelf with Test Tubes & Tray -->
+  <rect x="64" y="232" width="292" height="108" rx="10" fill="#1D232D" stroke="#2E3746"/>
+  <line x1="64" y1="322" x2="356" y2="322" stroke="#394456" stroke-width="2"/>
+  <!-- Test Tube Rack -->
+  <rect x="92" y="286" width="128" height="34" rx="6" fill="#2A3240" stroke="#475569" stroke-width="1.5"/>
+  <rect x="108" y="254" width="12" height="58" rx="6" fill="#EA4335" fill-opacity="0.25" stroke="#F28B82" stroke-width="1.8"/>
+  <rect x="132" y="254" width="12" height="58" rx="6" fill="#4285F4" fill-opacity="0.25" stroke="#8AB4F8" stroke-width="1.8"/>
+  <rect x="156" y="254" width="12" height="58" rx="6" fill="#FBBC04" fill-opacity="0.25" stroke="#FDD663" stroke-width="1.8"/>
+  <rect x="180" y="254" width="12" height="58" rx="6" fill="#34A853" fill-opacity="0.25" stroke="#81C995" stroke-width="1.8"/>
+  <!-- Smart Lock Badge -->
+  <rect x="242" y="258" width="96" height="50" rx="10" fill="#252C37" stroke="#34A853" stroke-width="1.5"/>
+  <circle cx="264" cy="283" r="10" fill="#34A853" fill-opacity="0.2"/>
+  <path d="M259 283 L263 287 L270 279" stroke="#81C995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="282" y="280" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">MAG LOCK</text>
+  <text x="282" y="294" fill="#81C995" font-family="Roboto Mono, monospace" font-size="9">SECURED</text>
+
+  <!-- Right Side: Touchscreen Kiosk & QR Scanner Panel -->
+  <rect x="394" y="78" width="200" height="280" rx="16" fill="#151920" stroke="#3C4657" stroke-width="2"/>
+  <rect x="412" y="96" width="164" height="122" rx="10" fill="#222936" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="426" y="118" fill="#8AB4F8" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="600">KIOSK TERMINAL</text>
+  <!-- QR Box -->
+  <rect x="426" y="130" width="52" height="52" rx="8" fill="#FFFFFF"/>
+  <rect x="433" y="137" width="14" height="14" rx="2" fill="#202124"/>
+  <rect x="457" y="137" width="14" height="14" rx="2" fill="#202124"/>
+  <rect x="433" y="161" width="14" height="14" rx="2" fill="#202124"/>
+  <rect x="453" y="157" width="8" height="8" rx="1.5" fill="#4285F4"/>
+  <rect x="463" y="167" width="8" height="8" rx="1.5" fill="#34A853"/>
+  <!-- Telemetry Metrics -->
+  <text x="490" y="144" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Scan QR</text>
+  <text x="490" y="160" fill="#9AA0A6" font-family="Inter, system-ui, sans-serif" font-size="9.5">Borrow / Return</text>
+  <rect x="490" y="170" width="72" height="18" rx="9" fill="#34A853" fill-opacity="0.22"/>
+  <text x="526" y="182" text-anchor="middle" fill="#81C995" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="600">RPi · READY</text>
+
+  <!-- Live Count Pills -->
+  <rect x="412" y="232" width="78" height="48" rx="10" fill="#222936" stroke="#2F3744"/>
+  <text x="424" y="250" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="8.5">BEAKER</text>
+  <text x="424" y="269" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">05</text>
+
+  <rect x="498" y="232" width="78" height="48" rx="10" fill="#222936" stroke="#2F3744"/>
+  <text x="510" y="250" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="8.5">FUNNEL</text>
+  <text x="510" y="269" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">05</text>
+
+  <rect x="412" y="290" width="164" height="50" rx="10" fill="#222936" stroke="#2F3744"/>
+  <text x="426" y="311" fill="#E8EAED" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">Closed-Door CV Scan</text>
+  <rect x="426" y="320" width="136" height="6" rx="3" fill="#2E3746"/>
+  <rect x="426" y="320" width="112" height="6" rx="3" fill="#4285F4"/>
+</svg>

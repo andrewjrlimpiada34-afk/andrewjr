@@ -1,0 +1,109 @@
+/* ==========================================================================
+   MATERIAL DESIGN 3 / GOOGLE 4-COLOR DESIGN TOKENS
+   Absorbed & refined from the Google-aesthetic reference system
+   ========================================================================== */
+
+:root {
+  /* Surfaces & Neutrals (Light Mode) */
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-container: #f1f3f4;
+  --surface-elevated: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --border: #e8eaed;
+  --border-strong: #dadce0;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-tertiary: #80868b;
+
+  /* Matte Google 4-Color System */
+  --g-blue: #4285f4;
+  --g-blue-hover: #3367d6;
+  --g-blue-tonal: #e8f0fe;
+  --g-blue-on-tonal: #1967d2;
+
+  --g-red: #ea4335;
+  --g-red-tonal: #fce8e6;
+  --g-red-on-tonal: #c5221f;
+
+  --g-yellow: #fbbc04;
+  --g-yellow-tonal: #fef7e0;
+  --g-yellow-on-tonal: #b06000;
+
+  --g-green: #34a853;
+  --g-green-tonal: #e6f4ea;
+  --g-green-on-tonal: #137333;
+
+  --g-teal: #00897b;
+  --g-teal-tonal: #e0f2f1;
+  --g-teal-on-tonal: #00695c;
+
+  /* Elevation & Depth */
+  --shadow-sm: 0 1px 3px rgba(32, 33, 36, 0.06), 0 1px 2px rgba(32, 33, 36, 0.04);
+  --shadow-md: 0 10px 26px rgba(32, 33, 36, 0.09), 0 2px 6px rgba(32, 33, 36, 0.04);
+  --shadow-lg: 0 22px 50px rgba(32, 33, 36, 0.14), 0 6px 16px rgba(32, 33, 36, 0.06);
+  --folder-drop:
+    drop-shadow(0 14px 26px rgba(32, 33, 36, 0.14)) drop-shadow(0 4px 8px rgba(32, 33, 36, 0.07));
+  --folder-drop-hover:
+    drop-shadow(0 22px 36px rgba(66, 133, 244, 0.24))
+    drop-shadow(0 8px 14px rgba(32, 33, 36, 0.12));
+  --scrim: rgba(32, 33, 36, 0.45);
+
+  /* Radii & Fluid Layout Geometry */
+  --radius-card: clamp(22px, 2.5vw, 28px);
+  --radius-hero: clamp(24px, 3vw, 32px);
+  --radius-inner: clamp(16px, 2vw, 20px);
+  --radius-pill: 9999px;
+  --max-w: 1180px;
+  --header-h: 76px;
+
+  /* Material 3 Motion System */
+  --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-slow: 560ms;
+}
+
+[data-theme='dark'] {
+  --bg: #131314;
+  --surface: #1e1f20;
+  --surface-container: #282a2c;
+  --surface-elevated: #232427;
+  --header-bg: rgba(30, 31, 32, 0.86);
+  --border: #2d2f33;
+  --border-strong: #3c4043;
+  --text-primary: #f1f3f4;
+  --text-secondary: #9aa0a6;
+  --text-tertiary: #7c8288;
+
+  --g-blue: #8ab4f8;
+  --g-blue-hover: #aecbfa;
+  --g-blue-tonal: rgba(138, 180, 248, 0.16);
+  --g-blue-on-tonal: #aecbfa;
+
+  --g-red: #f28b82;
+  --g-red-tonal: rgba(242, 139, 130, 0.16);
+  --g-red-on-tonal: #f6aea9;
+
+  --g-yellow: #fdd663;
+  --g-yellow-tonal: rgba(253, 214, 99, 0.15);
+  --g-yellow-on-tonal: #fde293;
+
+  --g-green: #81c995;
+  --g-green-tonal: rgba(129, 201, 149, 0.16);
+  --g-green-on-tonal: #a8dab5;
+
+  --g-teal: #4db6ac;
+  --g-teal-tonal: rgba(77, 182, 172, 0.16);
+  --g-teal-on-tonal: #80cbc4;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.62);
+  --folder-drop:
+    drop-shadow(0 18px 30px rgba(0, 0, 0, 0.48)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.32));
+  --folder-drop-hover:
+    drop-shadow(0 24px 40px rgba(66, 133, 244, 0.32)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.44));
+  --scrim: rgba(0, 0, 0, 0.68);
+}

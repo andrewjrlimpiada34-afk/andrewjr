@@ -1,0 +1,173 @@
+<button
+  type="button"
+  class="bare-folder"
+  [class.is-opening]="isOpening()"
+  [class.is-sibling-fade]="isSiblingFade()"
+  [class.is-closing-bounce]="isClosingBounce()"
+  [attr.data-folder-id]="folder().id"
+  [attr.aria-label]="'Open ' + folder().title + ' folder, ' + folder().projects.length + ' works'"
+  (click)="onOpen()"
+>
+  <!-- Back layers: Green back tab, 3 fanned document sheets, Red inner under-peel, Curled Yellow corner -->
+  <svg
+    class="folder-svg-layer"
+    viewBox="0 0 118 100"
+    preserveAspectRatio="none"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient
+        [attr.id]="'greenGrad-' + folder().id"
+        x1="4"
+        y1="14"
+        x2="62"
+        y2="88"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#19A361" />
+        <stop offset="1" stop-color="#0F9D58" />
+      </linearGradient>
+      <linearGradient
+        [attr.id]="'yellowGrad-' + folder().id"
+        x1="4"
+        y1="49"
+        x2="54"
+        y2="2"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#F9AB00" />
+        <stop offset="0.55" stop-color="#FBBC04" />
+        <stop offset="1" stop-color="#FDD663" />
+      </linearGradient>
+    </defs>
+
+    <!-- 1. Back green rounded tab peeking at upper-left corner -->
+    <g class="f-back-green">
+      <rect
+        x="4"
+        y="14"
+        width="60"
+        height="72"
+        rx="11"
+        [attr.fill]="'url(#greenGrad-' + folder().id + ')'"
+      />
+    </g>
+
+    <!-- 2. Three miniature white/tinted document preview cards tucked inside -->
+    <g>
+      <g class="f-sheet f-sheet-1">
+        <rect x="16" y="20" width="44" height="54" rx="5.5" fill="#FFFFFF" stroke="#E8EAED" stroke-width="1" />
+        <rect x="22" y="27" width="20" height="4.5" rx="2.2" fill="#4285F4" />
+        <rect x="22" y="36" width="32" height="3" rx="1.5" fill="#DADCE0" />
+        <rect x="22" y="43" width="25" height="3" rx="1.5" fill="#DADCE0" />
+      </g>
+      <g class="f-sheet f-sheet-2">
+        <rect x="30" y="17" width="44" height="54" rx="5.5" fill="#F8FAFF" stroke="#E8EAED" stroke-width="1" />
+        <rect x="36" y="24" width="18" height="4.5" rx="2.2" fill="#FBBC04" />
+        <rect x="36" y="33" width="32" height="3" rx="1.5" fill="#DADCE0" />
+        <rect x="36" y="40" width="26" height="3" rx="1.5" fill="#DADCE0" />
+      </g>
+      <g class="f-sheet f-sheet-3">
+        <rect x="44" y="21" width="44" height="54" rx="5.5" fill="#FFFFFF" stroke="#E8EAED" stroke-width="1" />
+        <rect x="50" y="28" width="22" height="4.5" rx="2.2" fill="#34A853" />
+        <rect x="50" y="37" width="32" height="3" rx="1.5" fill="#DADCE0" />
+        <rect x="50" y="44" width="22" height="3" rx="1.5" fill="#DADCE0" />
+      </g>
+    </g>
+
+    <!-- 3. Red curved inner under-peel flap -->
+    <g class="f-peel-red">
+      <path d="M4 49 L55 3 L59 38 C59 45.5 52.5 51 44.5 51 L4 49 Z" fill="#EA4335" />
+    </g>
+
+    <!-- 4. Curled yellow triangular front peel corner -->
+    <g class="f-flap-yellow">
+      <path
+        d="M4 49 L55 3 C53 16.5 49 28 40.5 35.8 C32.5 43 20 47.4 4 49 Z"
+        [attr.fill]="'url(#yellowGrad-' + folder().id + ')'"
+      />
+    </g>
+  </svg>
+
+  <!-- 5. Front 3D-tilting plump Google Blue L-shaped cover + crisp HTML label overlay -->
+  <div class="folder-cover-3d">
+    <svg
+      class="folder-svg-layer"
+      viewBox="0 0 118 100"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          [attr.id]="'blueGrad-' + folder().id"
+          x1="59"
+          y1="3"
+          x2="59"
+          y2="96"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#4A8FF7" />
+          <stop offset="1" stop-color="#2F6FE0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M55 3 H102 C108.627 3 114 8.373 114 15 V84 C114 90.627 108.627 96 102 96 H16 C9.373 96 4 90.627 4 84 V49 H43 C49.627 49 55 43.627 55 37 V3 Z"
+        [attr.fill]="'url(#blueGrad-' + folder().id + ')'"
+      />
+    </svg>
+
+    <div class="folder-cover-overlay">
+      <div class="folder-top-right">
+        <span class="folder-count-badge">
+          {{ folder().projects.length === 1 ? '1 work' : folder().projects.length + ' works' }}
+        </span>
+        <span class="folder-glyph-wrap" aria-hidden="true">
+          @switch (folder().glyph) {
+            @case ('code') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            }
+            @case ('chip') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <line x1="9" y1="2" x2="9" y2="6" />
+                <line x1="15" y1="2" x2="15" y2="6" />
+                <line x1="9" y1="18" x2="9" y2="22" />
+                <line x1="15" y1="18" x2="15" y2="22" />
+                <line x1="2" y1="9" x2="6" y2="9" />
+                <line x1="2" y1="15" x2="6" y2="15" />
+                <line x1="18" y1="9" x2="22" y2="9" />
+                <line x1="18" y1="15" x2="22" y2="15" />
+              </svg>
+            }
+            @case ('spark') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                <circle cx="19" cy="18" r="2" />
+              </svg>
+            }
+            @case ('cube') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+                <polyline points="3 7 12 12 21 7" />
+                <line x1="12" y1="12" x2="12" y2="22" />
+              </svg>
+            }
+          }
+        </span>
+      </div>
+
+      <div class="folder-bottom-label">
+        <span class="folder-label-title">{{ folder().title }}</span>
+        <span class="folder-label-note">{{ folder().note }}</span>
+        <span class="folder-label-cue">Tap to open →</span>
+      </div>
+    </div>
+  </div>
+</button>

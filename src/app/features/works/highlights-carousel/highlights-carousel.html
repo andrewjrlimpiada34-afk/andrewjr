@@ -1,0 +1,158 @@
+<div class="highlights-block" aria-labelledby="highlightsHeading">
+  <div class="section-header-row" appScrollReveal>
+    <div class="section-header">
+      <span class="eyebrow-pill">
+        <span class="dot" style="background: #fbbc04" aria-hidden="true"></span>
+        Works · Highlights
+      </span>
+      <h2 id="highlightsHeading" class="section-title">Highlights</h2>
+      <p class="section-subtitle">
+        Curated demo reels and snapshots across software, hardware, and AI vision. Highlight videos autoplay in view and pause while scrolling.
+      </p>
+    </div>
+
+    <div class="carousel-controls" aria-label="Highlights carousel controls">
+      <span class="status-chip mono">{{ counterLabel() }}</span>
+      <div class="carousel-arrows">
+        <button
+          type="button"
+          class="icon-btn carousel-arrow"
+          appRipple
+          aria-label="Previous highlight snapshot"
+          [disabled]="!canPrev()"
+          (click)="scrollByStep(-1)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="icon-btn carousel-arrow"
+          appRipple
+          aria-label="Next highlight snapshot"
+          [disabled]="!canNext()"
+          (click)="scrollByStep(1)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    #track
+    class="carousel-track"
+    appScrollReveal
+    [class.is-dragging]="isDragging()"
+    tabindex="0"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Work highlight snapshots"
+    (scroll)="onTrackScroll()"
+    (keydown)="onTrackKeydown($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    @for (item of items(); track item.id; let idx = $index) {
+      <figure
+        #slideEl
+        class="highlight-card"
+        [class.is-active]="activeIndex() === idx"
+      >
+        <div
+          class="highlight-media"
+          [class]="item.tone"
+          [class.is-framed]="item.mediaFit === 'framed'"
+          [class.is-cover]="item.mediaFit === 'cover'"
+        >
+          @if (item.mediaType === 'video') {
+            <video
+              #highlightVideo
+              [attr.data-highlight-id]="item.id"
+              [src]="item.imageSrc"
+              [poster]="item.posterSrc ?? ''"
+              [muted]="unmutedId() !== item.id"
+              autoplay
+              loop
+              playsinline
+              preload="metadata"
+              [attr.aria-label]="item.imageAlt"
+            ></video>
+
+            <button
+              type="button"
+              class="audio-toggle-btn"
+              appRipple
+              [class.is-unmuted]="unmutedId() === item.id"
+              [attr.aria-pressed]="unmutedId() === item.id"
+              [attr.aria-label]="(unmutedId() === item.id ? 'Mute ' : 'Unmute ') + item.title"
+              [attr.title]="unmutedId() === item.id ? 'Mute audio' : 'Unmute audio'"
+              (pointerdown)="stopDragPropagation($event)"
+              (click)="toggleMute($event, item.id)"
+            >
+              @if (unmutedId() === item.id) {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              }
+            </button>
+          } @else {
+            <img
+              [src]="item.imageSrc"
+              [alt]="item.imageAlt"
+              draggable="false"
+              loading="lazy"
+              decoding="async"
+            />
+          }
+
+          <div class="highlight-badges">
+            <span class="highlight-badge">
+              @if (item.mediaType === 'video') {
+                <span
+                  class="video-live-dot"
+                  [class.paused]="isScrollPaused()"
+                  aria-hidden="true"
+                ></span>
+              }
+              {{ item.badge }}
+            </span>
+            <span class="highlight-year mono">{{ item.year }}</span>
+          </div>
+        </div>
+
+        <figcaption class="highlight-caption">
+          <h3 class="highlight-title">{{ item.title }}</h3>
+          <p class="highlight-note">{{ item.caption }}</p>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <div class="carousel-dots" role="tablist" aria-label="Jump to highlight snapshot">
+    @for (item of items(); track item.id; let idx = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="carousel-dot"
+        [class.active]="activeIndex() === idx"
+        [attr.aria-selected]="activeIndex() === idx"
+        [attr.aria-label]="'Show snapshot ' + (idx + 1) + ': ' + item.title"
+        (click)="scrollToIndex(idx)"
+      ></button>
+    }
+  </div>
+</div>

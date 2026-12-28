@@ -1,0 +1,227 @@
+.site-header {
+  --morph: 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding-inline: clamp(0.75rem, 2.5vw, 1.75rem);
+  pointer-events: none;
+}
+
+.header-pill-shell {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.4vw, 0.9rem);
+  width: 100%;
+  max-width: calc(100vw - 1.5rem);
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid transparent;
+  transition:
+    max-width var(--morph),
+    padding var(--morph),
+    background-color 340ms var(--ease-m3),
+    border-color 340ms var(--ease-m3),
+    box-shadow 340ms var(--ease-m3);
+}
+
+.brand-capsule,
+.theme-capsule,
+.scroll-notch-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-capsule,
+.theme-capsule {
+  transition:
+    background-color 300ms var(--ease-m3),
+    border-color 300ms var(--ease-m3),
+    box-shadow 300ms var(--ease-m3),
+    padding var(--morph);
+}
+
+.brand-capsule {
+  gap: 0.65rem;
+  padding: 0.48rem 0.95rem 0.48rem 0.7rem;
+  font: 700 0.95rem 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  min-width: 0;
+
+  &:hover .brand-mark {
+    transform: rotate(90deg);
+  }
+}
+
+.theme-capsule {
+  padding: 4px;
+}
+
+.brand-name-full {
+  display: none;
+}
+
+.scroll-notch-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  overflow: hidden;
+  justify-content: center;
+  width: 58px;
+  height: 38px;
+  color: var(--text-secondary);
+  transition:
+    opacity 240ms var(--ease-m3),
+    transform var(--morph),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
+
+  &:hover {
+    color: var(--g-blue);
+    border-color: var(--border-strong);
+    transform: translate(-50%, calc(-50% + 2px)) scale(1.04);
+  }
+}
+
+.notch-chevron {
+  width: 18px;
+  height: 18px;
+  animation: notchBob 2.2s ease-in-out infinite;
+}
+
+.desktop-nav {
+  display: none;
+  position: relative;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: var(--surface-container);
+  border-radius: var(--radius-pill);
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: scale(0.84);
+  transition:
+    max-width var(--morph),
+    opacity 260ms var(--ease-m3),
+    transform var(--morph),
+    padding var(--morph);
+
+  a {
+    position: relative;
+    z-index: 1;
+    padding: 0.42rem clamp(0.75rem, 1.4vw, 1rem);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-m3);
+
+    &:hover,
+    &.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.nav-pill-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-med) var(--ease-m3),
+    width var(--dur-med) var(--ease-m3),
+    opacity var(--dur-fast) var(--ease-m3);
+
+  &.ready {
+    opacity: 1;
+  }
+}
+
+.scrolled {
+  .header-pill-shell {
+    padding: 0.42rem 0.58rem 0.42rem 0.92rem;
+    background: var(--header-bg);
+    backdrop-filter: blur(18px);
+    border-color: var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .brand-capsule,
+  .theme-capsule {
+    background: transparent;
+    backdrop-filter: none;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .scroll-notch-btn {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    pointer-events: none;
+  }
+
+  .desktop-nav {
+    max-width: 480px;
+    padding: 4px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    overflow: visible;
+  }
+}
+
+@media (max-width: 420px) {
+  .scroll-notch-btn {
+    width: 46px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: inline-flex;
+  }
+
+  .scrolled .header-pill-shell {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand-name-short {
+    display: none;
+  }
+
+  .brand-name-full {
+    display: inline;
+  }
+
+  .scrolled .header-pill-shell {
+    max-width: 780px;
+  }
+}

@@ -1,0 +1,95 @@
+.site-footer {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.footer-shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+}
+
+.footer-email {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+
+  a {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: color var(--dur-fast) var(--ease-m3);
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
+
+.footer-cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--g-blue-tonal);
+  color: var(--g-blue-on-tonal) !important;
+  font-weight: 600 !important;
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* Hide redundant section links on mobile (< 768px) since mobile has the floating bottom dock */
+@media (max-width: 767px) {
+  .footer-nav-link {
+    display: none;
+  }
+
+  .footer-shell {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-links {
+    justify-content: center;
+  }
+}

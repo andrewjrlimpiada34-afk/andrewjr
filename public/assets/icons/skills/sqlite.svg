@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="10" y="10" width="44" height="44" rx="12" fill="#0F80CC"/>
+  <path d="M22 46C22 30 33 17 47 16C45 27 38 35 28 40L22 46Z" fill="#FFFFFF"/>
+  <path d="M28 40L44 20" stroke="#0F80CC" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="20" y="25" fill="#D2ECFF" font-family="Roboto Mono, monospace" font-size="9" font-weight="700">DB</text>
+</svg>

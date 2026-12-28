@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#181A1F"/>
+  <rect x="18" y="18" width="604" height="364" rx="14" fill="#21242B" stroke="#313641" stroke-width="1.5"/>
+
+  <!-- Blender Viewport Header Bar -->
+  <rect x="18" y="18" width="604" height="34" rx="14" fill="#282C35"/>
+  <rect x="18" y="38" width="604" height="14" fill="#282C35"/>
+  <circle cx="38" cy="35" r="5" fill="#EA4335"/>
+  <circle cx="54" cy="35" r="5" fill="#FBBC04"/>
+  <circle cx="70" cy="35" r="5" fill="#34A853"/>
+  <text x="90" y="39" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="600">Blender 3D · iLamp_R05_Layout.blend</text>
+  <rect x="460" y="24" width="148" height="22" rx="11" fill="#FBBC04" fill-opacity="0.18" stroke="#FBBC04" stroke-opacity="0.5"/>
+  <text x="534" y="38.5" text-anchor="middle" fill="#FDD663" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="600">3D VIEWPORT MOCKUP</text>
+
+  <!-- Main 3D Viewport Area -->
+  <rect x="30" y="64" width="424" height="304" rx="12" fill="#191C22" stroke="#2F3440"/>
+
+  <!-- Perspective 3D Grid Floor -->
+  <g stroke="#2B303C" stroke-width="1">
+    <line x1="56" y1="342" x2="430" y2="342"/>
+    <line x1="78" y1="316" x2="408" y2="316"/>
+    <line x1="100" y1="292" x2="386" y2="292"/>
+    <line x1="122" y1="270" x2="364" y2="270"/>
+    <line x1="122" y1="270" x2="56" y2="342"/>
+    <line x1="182" y1="270" x2="150" y2="342"/>
+    <line x1="242" y1="270" x2="242" y2="342"/>
+    <line x1="302" y1="270" x2="334" y2="342"/>
+    <line x1="364" y1="270" x2="430" y2="342"/>
+  </g>
+  <!-- X/Y Axis Lines on Grid -->
+  <line x1="90" y1="304" x2="394" y2="304" stroke="#EA4335" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="242" y1="264" x2="242" y2="352" stroke="#34A853" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- 3D Axis Gizmo Top-Right of Viewport -->
+  <g transform="translate(414, 102)">
+    <line x1="0" y1="0" x2="20" y2="6" stroke="#EA4335" stroke-width="2"/>
+    <circle cx="22" cy="7" r="4" fill="#EA4335"/>
+    <line x1="0" y1="0" x2="-16" y2="10" stroke="#34A853" stroke-width="2"/>
+    <circle cx="-18" cy="11" r="4" fill="#34A853"/>
+    <line x1="0" y1="0" x2="0" y2="-22" stroke="#4285F4" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="4" fill="#4285F4"/>
+  </g>
+
+  <!-- 3D Wireframe + Shaded Model of Actual iLamp Silhouette -->
+  <!-- Base Enclosure -->
+  <path d="M168 296 L286 286 L318 308 L200 322 Z" fill="#E8EAED" fill-opacity="0.16" stroke="#8AB4F8" stroke-width="2"/>
+  <path d="M168 296 V320 L200 344 V322 Z" fill="#4285F4" fill-opacity="0.18" stroke="#8AB4F8" stroke-width="1.8"/>
+  <path d="M200 322 V344 L318 330 V308 Z" fill="#4285F4" fill-opacity="0.1" stroke="#8AB4F8" stroke-width="1.8"/>
+  <!-- Base Controls (Joystick + Buttons) -->
+  <circle cx="204" cy="306" r="5" fill="#FBBC04"/>
+  <circle cx="222" cy="309" r="2.5" fill="#8AB4F8"/>
+  <circle cx="234" cy="308" r="2.5" fill="#8AB4F8"/>
+  <circle cx="246" cy="306" r="2.5" fill="#8AB4F8"/>
+  <circle cx="258" cy="305" r="2.5" fill="#8AB4F8"/>
+
+  <!-- Left Phone Stand Cradle -->
+  <path d="M166 254 L182 252 L192 294 L176 296 Z" fill="#34A853" fill-opacity="0.22" stroke="#81C995" stroke-width="1.8"/>
+
+  <!-- Articulated Vertical Arm + Hinge -->
+  <rect x="234" y="128" width="16" height="168" rx="4" fill="#E8EAED" fill-opacity="0.14" stroke="#8AB4F8" stroke-width="2"/>
+  <circle cx="242" cy="204" r="7" fill="#191C22" stroke="#FBBC04" stroke-width="2"/>
+
+  <!-- Center OLED Display Housing -->
+  <rect x="210" y="232" width="64" height="42" rx="7" fill="#252B36" stroke="#8AB4F8" stroke-width="2"/>
+  <rect x="220" y="241" width="44" height="24" rx="4" fill="#4285F4" fill-opacity="0.25" stroke="#4285F4" stroke-width="1.2"/>
+
+  <!-- Top LED Matrix Lamp Head -->
+  <path d="M174 96 H310 L298 130 H186 Z" fill="#FBBC04" fill-opacity="0.22" stroke="#FDD663" stroke-width="2"/>
+  <rect x="194" y="104" width="96" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.18" stroke="#FDD663" stroke-dasharray="4 3"/>
+
+  <!-- Right Panel: Blender Scene Outliner & Properties -->
+  <rect x="468" y="64" width="142" height="146" rx="12" fill="#191C22" stroke="#2F3440"/>
+  <text x="480" y="84" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="9">OUTLINER</text>
+  <text x="480" y="106" fill="#FDD663" font-family="Roboto Mono, monospace" font-size="9.5">▾ iLamp_Assembly</text>
+  <text x="490" y="124" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">◇ LED_Head_Mesh</text>
+  <text x="490" y="140" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">◇ Articulated_Arm</text>
+  <text x="490" y="156" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">◇ Display_Bezel</text>
+  <text x="490" y="172" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">◇ Phone_Dock</text>
+  <text x="490" y="188" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">◇ ESP32_Base</text>
+
+  <rect x="468" y="222" width="142" height="146" rx="12" fill="#191C22" stroke="#2F3440"/>
+  <text x="480" y="242" fill="#9AA0A6" font-family="Roboto Mono, monospace" font-size="9">TRANSFORM</text>
+  <text x="480" y="264" fill="#F28B82" font-family="Roboto Mono, monospace" font-size="9.5">X  142.0 mm</text>
+  <text x="480" y="282" fill="#81C995" font-family="Roboto Mono, monospace" font-size="9.5">Y  118.0 mm</text>
+  <text x="480" y="300" fill="#8AB4F8" font-family="Roboto Mono, monospace" font-size="9.5">Z  365.0 mm</text>
+  <rect x="480" y="318" width="118" height="32" rx="8" fill="#252B36" stroke="#364152"/>
+  <text x="539" y="338" text-anchor="middle" fill="#E8EAED" font-family="Roboto Mono, monospace" font-size="9">PRINT-READY STL</text>
+</svg>

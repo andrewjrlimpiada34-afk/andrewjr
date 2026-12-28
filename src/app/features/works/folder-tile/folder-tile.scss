@@ -1,0 +1,221 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+}
+
+@media (max-width: 619px) {
+  :host {
+    max-width: 315px;
+  }
+}
+
+.bare-folder {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.18 / 1;
+  container-type: inline-size;
+  text-align: left;
+  overflow: visible;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+  filter: var(--folder-drop);
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    filter var(--dur-med) var(--ease-m3),
+    opacity 280ms var(--ease-m3);
+
+  &:active {
+    transform: translateY(-2px) scale(0.985);
+  }
+
+  &.is-sibling-fade {
+    opacity: 0.28;
+    transform: scale(0.94);
+    pointer-events: none;
+  }
+
+  &.is-opening {
+    transform: translateY(-10px) scale(1.04);
+    filter: var(--folder-drop-hover);
+    z-index: 6;
+
+    .f-sheet-1 {
+      transform: translate(-12px, -36px) rotate(-14deg);
+    }
+    .f-sheet-2 {
+      transform: translate(0px, -44px) rotate(0deg);
+    }
+    .f-sheet-3 {
+      transform: translate(12px, -34px) rotate(14deg);
+    }
+    .f-flap-yellow {
+      transform: rotate(-24deg) translate(-7px, -7px);
+    }
+    .f-peel-red {
+      transform: rotate(-14deg) translate(-3px, -3px);
+    }
+    .folder-cover-3d {
+      transform: rotateX(-24deg) translateY(8px);
+    }
+  }
+
+  &.is-closing-bounce {
+    animation: folderCloseBounce 480ms var(--ease-spring) forwards;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bare-folder:hover {
+    transform: translateY(-7px) scale(1.022);
+    filter: var(--folder-drop-hover);
+
+    .folder-label-cue {
+      transform: translateX(4px);
+    }
+    .f-sheet-1 {
+      transform: translate(-4px, -11px) rotate(-5deg);
+    }
+    .f-sheet-2 {
+      transform: translate(0px, -14px) rotate(1deg);
+    }
+    .f-sheet-3 {
+      transform: translate(5px, -10px) rotate(5deg);
+    }
+    .f-flap-yellow {
+      transform: rotate(-9deg) translate(-2px, -3px);
+    }
+    .f-peel-red {
+      transform: rotate(-5deg) translate(-1px, -2px);
+    }
+  }
+}
+
+.folder-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.f-back-green {
+  transform-origin: 30% 60%;
+  transition: transform 340ms var(--ease-spring);
+}
+
+.f-sheet {
+  transform-origin: center bottom;
+  transition: transform 380ms var(--ease-spring);
+}
+
+.f-peel-red,
+.f-flap-yellow {
+  transform-origin: 8% 49%;
+  transition: transform 370ms var(--ease-spring);
+}
+
+.f-flap-yellow {
+  filter: drop-shadow(1px 3px 4px rgba(32, 33, 36, 0.18));
+}
+
+.folder-cover-3d {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 94%;
+  transition: transform 400ms var(--ease-spring);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.folder-cover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  padding: 6% 7.5% 7.5%;
+}
+
+.folder-top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2cqi;
+  margin-left: 48%;
+  padding-top: 2%;
+}
+
+.folder-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(4px);
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(0.6rem, 3.4cqi, 0.74rem);
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.folder-glyph-wrap {
+  width: clamp(20px, 8.2cqi, 28px);
+  height: clamp(20px, 8.2cqi, 28px);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.folder-bottom-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding-top: 4%;
+  padding-bottom: 1%;
+}
+
+.folder-label-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 6.7cqi, 1.46rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.folder-label-note {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.7rem, 4cqi, 0.86rem);
+  line-height: 1.32;
+  color: rgba(255, 255, 255, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.folder-label-cue {
+  margin-top: 0.18rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.68rem, 3.7cqi, 0.8rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  transition: transform var(--dur-fast) var(--ease-m3);
+}

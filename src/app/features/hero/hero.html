@@ -1,0 +1,132 @@
+<section id="home" class="hero container" aria-labelledby="heroHeading">
+  <div class="hero-card reveal in-view">
+    <div class="hero-copy">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{{ profile.statusPill }}</span>
+      </div>
+
+      <h1 id="heroHeading" class="hero-title">
+        Hi, I'm <span class="accent-word">{{ profile.fullName }}</span>.
+      </h1>
+
+      <p class="hero-desc">{{ profile.heroLead }}</p>
+
+      <div class="hero-actions">
+        <a
+          href="#works"
+          class="btn btn-primary"
+          appRipple
+          (click)="navigateTo($event, 'works')"
+        >
+          <span>Open Work Folders</span>
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a
+          class="btn btn-tonal cv-download-btn"
+          appRipple
+          [href]="cv.config.available ? cv.config.filePath : '#contact'"
+          [attr.download]="cv.config.available ? cv.config.downloadFileName : null"
+          [attr.aria-label]="cv.config.buttonLabel + ' (PDF)'"
+          (click)="cv.handleDownloadClick($event)"
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>{{ cv.config.buttonLabel }}</span>
+        </a>
+
+        <a
+          href="#contact"
+          class="btn btn-outlined"
+          appRipple
+          (click)="navigateTo($event, 'contact')"
+        >
+          Send a Message
+        </a>
+      </div>
+
+      <dl class="hero-metrics" aria-label="Portfolio overview metrics">
+        <div class="hero-metric">
+          <dt class="mono">Disciplines</dt>
+          <dd>{{ folderCount }} Tracks</dd>
+        </div>
+        <div class="hero-metric">
+          <dt class="mono">Archive</dt>
+          <dd>{{ projectCount }} Works</dd>
+        </div>
+        <div class="hero-metric">
+          <dt class="mono">Location</dt>
+          <dd>{{ profile.locationShort }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait-stage" #heroGeoStage>
+        <!-- Subtle orbiting Material 3 4-color accent ring behind portrait -->
+        <svg
+          class="portrait-orbit"
+          viewBox="0 0 400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g class="geo-spin-slow">
+            <circle
+              cx="200"
+              cy="200"
+              r="182"
+              stroke="var(--border-strong)"
+              stroke-width="1.5"
+              stroke-dasharray="8 10"
+            />
+            <circle cx="200" cy="18" r="6.5" fill="#4285F4" />
+            <circle cx="382" cy="200" r="6" fill="#FBBC04" />
+            <circle cx="200" cy="382" r="6.5" fill="#34A853" />
+            <circle cx="18" cy="200" r="5.5" fill="#EA4335" />
+          </g>
+        </svg>
+
+        <!-- Clean Material 3 Studio Portrait Medallion -->
+        <div class="portrait-medallion">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <img
+            class="portrait-img"
+            src="assets/images/profile/andrew-portrait.png"
+            [alt]="profile.fullName + ' formal portrait'"
+            width="600"
+            height="600"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

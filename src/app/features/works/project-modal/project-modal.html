@@ -1,0 +1,192 @@
+<div
+  class="modal-backdrop"
+  [class.open]="project() !== null"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  [attr.aria-hidden]="project() === null"
+  (click)="onBackdropClick($event)"
+>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+
+    <button
+      #closeBtn
+      class="icon-btn modal-close"
+      appRipple
+      type="button"
+      aria-label="Close project details"
+      (click)="closed.emit()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    @if (project(); as item) {
+      @if (currentMedia(); as media) {
+        <div
+          class="modal-art"
+          [class]="item.tone"
+          [class.is-framed]="media.mediaFit === 'framed'"
+          [class.is-cover]="media.mediaFit === 'cover'"
+        >
+          @if (media.mediaType === 'video') {
+            <video
+              [src]="media.src"
+              [poster]="media.posterSrc ?? ''"
+              controls
+              playsinline
+              preload="metadata"
+              [attr.aria-label]="media.alt"
+            ></video>
+          } @else {
+            <img [src]="media.src" [alt]="media.alt" />
+          }
+
+          @if (hasGallery()) {
+            <div class="gallery-controls">
+              <button
+                type="button"
+                class="icon-btn gallery-nav"
+                aria-label="Previous project media"
+                (click)="stepMedia(-1)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+
+              <span class="gallery-pill mono">
+                {{ activeMediaIndex() + 1 }} / {{ mediaItems().length }}
+              </span>
+
+              <button
+                type="button"
+                class="icon-btn gallery-nav"
+                aria-label="Next project media"
+                (click)="stepMedia(1)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (hasGallery() || media.caption) {
+          <div class="gallery-bar">
+            @if (media.caption) {
+              <p class="gallery-caption">{{ media.caption }}</p>
+            }
+            @if (hasGallery()) {
+              <div class="gallery-dots" role="tablist" aria-label="Select project image">
+                @for (entry of mediaItems(); track entry.src; let idx = $index) {
+                  <button
+                    type="button"
+                    role="tab"
+                    class="gallery-dot"
+                    [class.active]="activeMediaIndex() === idx"
+                    [attr.aria-selected]="activeMediaIndex() === idx"
+                    [attr.aria-label]="'Show image ' + (idx + 1)"
+                    (click)="selectMedia(idx)"
+                  ></button>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+
+      <div class="modal-content">
+        <span class="cat-badge modal-category">{{ folderTitle() }} · {{ item.category }}</span>
+        <h3 id="modalTitle" class="modal-title">{{ item.title }}</h3>
+
+        <dl class="meta-grid">
+          <div class="meta-box">
+            <dt>Role</dt>
+            <dd>{{ item.role }}</dd>
+          </div>
+          <div class="meta-box">
+            <dt>Year</dt>
+            <dd>{{ item.year }}</dd>
+          </div>
+          <div class="meta-box">
+            <dt>Status</dt>
+            <dd>{{ item.status }}</dd>
+          </div>
+        </dl>
+
+        <p class="modal-overview">{{ item.overview }}</p>
+
+        <div>
+          <h4 class="highlights-heading">Key Highlights</h4>
+          <ul class="highlights-list">
+            @for (highlight of item.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="chip-wrap">
+          @for (tag of item.tags; track tag) {
+            <span class="skill-chip">{{ tag }}</span>
+          }
+        </div>
+
+        @if (item.links && (item.links.liveUrl || item.links.repoUrl || item.links.docsUrl)) {
+          <div class="project-links-row">
+            @if (item.links.liveUrl) {
+              <a
+                class="btn btn-tonal"
+                appRipple
+                [href]="item.links.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Live Demo</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            }
+            @if (item.links.repoUrl) {
+              <a
+                class="btn btn-outlined"
+                appRipple
+                [href]="item.links.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Source Code</span>
+              </a>
+            }
+            @if (item.links.docsUrl) {
+              <a
+                class="btn btn-outlined"
+                appRipple
+                [href]="item.links.docsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Documentation</span>
+              </a>
+            }
+          </div>
+        }
+
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-primary" appRipple (click)="onInquireClick($event)">
+            Inquire about similar build
+          </a>
+          <button class="btn btn-outlined" appRipple type="button" (click)="closed.emit()">
+            Close
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

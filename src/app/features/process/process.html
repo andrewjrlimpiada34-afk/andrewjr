@@ -1,0 +1,232 @@
+<section
+  #processSection
+  id="process"
+  class="section process-section"
+  [class.photos-entered]="photosInView()"
+  aria-labelledby="processHeading"
+>
+  <div class="process-stage">
+    <div class="process-core">
+      <div class="section-header section-header--spaced" appScrollReveal>
+        <span class="eyebrow-pill">
+          <span class="dot" style="background: #fbbc04" aria-hidden="true"></span>
+          Process
+        </span>
+        <h2 id="processHeading" class="section-title">How I take ideas to production</h2>
+        <p class="section-subtitle">
+          A repeatable 5-step workflow tailored for both software and custom hardware builds.
+        </p>
+      </div>
+
+      <!-- Desktop / Tablet Interactive 5-Step Card (>= 768px) -->
+      <div class="process-card process-desktop-card" appScrollReveal>
+        <div class="process-steps" role="tablist" aria-label="Engineering workflow steps">
+          @for (step of steps; track step.number; let i = $index) {
+            <button
+              class="step-btn"
+              appRipple
+              type="button"
+              role="tab"
+              [id]="'process-tab-' + i"
+              [attr.aria-selected]="activeIndex() === i"
+              [attr.aria-controls]="'process-panel'"
+              [class.active]="activeIndex() === i"
+              [attr.data-color]="step.color"
+              (click)="selectStep(i)"
+              (keydown)="onStepKeydown($event, i)"
+            >
+              <span class="step-num">{{ step.number }}</span>
+              <span class="step-label">{{ step.label }}</span>
+            </button>
+          }
+        </div>
+
+        <div
+          id="process-panel"
+          class="step-panel"
+          role="tabpanel"
+          [attr.aria-labelledby]="'process-tab-' + activeIndex()"
+          [class.switching]="isSwitching()"
+        >
+          <div class="step-panel-copy">
+            <h3 class="step-panel-title">{{ activeStep().title }}</h3>
+            <p class="step-panel-desc">{{ activeStep().desc }}</p>
+          </div>
+          <div class="tag-row">
+            @for (tag of activeStep().tags; track $index) {
+              <span class="mono-tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Circular Step Carousel (< 768px) — Tap any circle to open step popup -->
+      <div class="process-mobile-carousel" appScrollReveal>
+        <div class="circle-carousel-shell">
+          <button
+            type="button"
+            class="circle-nav-btn circle-nav-btn--prev"
+            appRipple
+            aria-label="Previous workflow step"
+            [disabled]="!canPrevCircle()"
+            (click)="stepCircleCarousel(-1)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div
+            #circleTrack
+            class="circle-steps-track"
+            role="list"
+            aria-label="Engineering workflow steps"
+            (scroll)="onCircleTrackScroll()"
+          >
+            @for (step of steps; track step.number; let i = $index) {
+              <div
+                #circleSlide
+                class="circle-step-slide"
+                [class.is-centered]="mobileStepIndex() === i"
+                role="listitem"
+              >
+                <button
+                  type="button"
+                  class="circle-step-trigger"
+                  appRipple
+                  [attr.data-color]="step.color"
+                  [attr.aria-label]="'Open details for ' + step.number + ' ' + step.label"
+                  (click)="openStepPopup(i)"
+                >
+                  <span class="circle-step-orb">
+                    <span class="circle-step-num">{{ step.number }}</span>
+                  </span>
+                  <span class="circle-step-title">{{ step.label }}</span>
+                  <span class="circle-step-hint mono">Tap for details</span>
+                </button>
+              </div>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="circle-nav-btn circle-nav-btn--next"
+            appRipple
+            aria-label="Next workflow step"
+            [disabled]="!canNextCircle()"
+            (click)="stepCircleCarousel(1)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="circle-dots" role="tablist" aria-label="Jump to workflow step">
+          @for (step of steps; track step.number; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="circle-dot"
+              [class.active]="mobileStepIndex() === i"
+              [attr.aria-selected]="mobileStepIndex() === i"
+              [attr.aria-label]="'Go to step ' + step.number + ' ' + step.label"
+              (click)="scrollToCircle(i)"
+            ></button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Candid label-free scattered Polaroids framing Process with smooth scroll-in motion -->
+    @if (photos.length > 0) {
+      <div class="process-scatter-layer" aria-label="Behind the scenes process snapshots">
+        @for (photo of photos; track photo.id; let idx = $index) {
+          <figure
+            class="scatter-polaroid"
+            [class]="'scatter-slot-' + (idx % 8)"
+            [style.--tilt]="photo.tiltDeg + 'deg'"
+            [style.--delay]="idx * 115 + 'ms'"
+          >
+            <div class="scatter-frame">
+              <img [src]="photo.src" [alt]="photo.alt" loading="lazy" decoding="async" />
+            </div>
+          </figure>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Focused Backdrop Popup for Mobile Process Step Details -->
+<div
+  class="focused-popup-backdrop"
+  [class.open]="popupStep() !== null"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="processPopupTitle"
+  [attr.aria-hidden]="popupStep() === null"
+  (click)="onPopupBackdropClick($event)"
+>
+  <div class="focused-popup-card process-popup-card">
+    <button
+      #stepPopupClose
+      type="button"
+      class="icon-btn popup-close-icon"
+      appRipple
+      aria-label="Close step description"
+      (click)="closeStepPopup()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    @if (popupStep(); as step) {
+      <div class="popup-step-head">
+        <span class="popup-step-badge" [attr.data-color]="step.color">{{ step.number }}</span>
+        <span class="eyebrow-pill">Process · Step {{ step.number }}</span>
+      </div>
+
+      <h3 id="processPopupTitle" class="popup-step-title">{{ step.title }}</h3>
+      <p class="popup-step-desc">{{ step.desc }}</p>
+
+      <div class="tag-row">
+        @for (tag of step.tags; track $index) {
+          <span class="mono-tag">{{ tag }}</span>
+        }
+      </div>
+
+      <div class="popup-nav-footer">
+        <div class="popup-arrow-group">
+          <button
+            type="button"
+            class="icon-btn"
+            appRipple
+            aria-label="Previous step"
+            (click)="stepPopupBy(-1)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            appRipple
+            aria-label="Next step"
+            (click)="stepPopupBy(1)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-outlined popup-close-btn" appRipple (click)="closeStepPopup()">
+          Close
+        </button>
+      </div>
+    }
+  </div>
+</div>

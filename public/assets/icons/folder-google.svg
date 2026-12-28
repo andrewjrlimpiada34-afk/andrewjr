@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 100" fill="none">
+  <defs>
+    <linearGradient id="greenGrad" x1="4" y1="14" x2="62" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19A361"/>
+      <stop offset="1" stop-color="#0F9D58"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="4" y1="49" x2="54" y2="2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9AB00"/>
+      <stop offset="0.55" stop-color="#FBBC04"/>
+      <stop offset="1" stop-color="#FDD663"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="59" y1="3" x2="59" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A8FF7"/>
+      <stop offset="1" stop-color="#2F6FE0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="14" width="60" height="72" rx="11" fill="url(#greenGrad)"/>
+  <path d="M4 49 L55 3 L59 38 C59 45.5 52.5 51 44.5 51 L4 49 Z" fill="#EA4335"/>
+  <path d="M4 49 L55 3 C53 16.5 49 28 40.5 35.8 C32.5 43 20 47.4 4 49 Z" fill="url(#yellowGrad)"/>
+  <path d="M55 3 H102 C108.627 3 114 8.373 114 15 V84 C114 90.627 108.627 96 102 96 H16 C9.373 96 4 90.627 4 84 V49 H43 C49.627 49 55 43.627 55 37 V3 Z" fill="url(#blueGrad)"/>
+</svg>
