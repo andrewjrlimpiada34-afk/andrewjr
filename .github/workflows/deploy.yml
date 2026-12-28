@@ -30,8 +30,6 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Install dependencies
         run: npm ci
@@ -39,11 +37,8 @@ jobs:
       - name: Build production Angular bundle
         run: |
           BASE_PATH="${{ steps.pages.outputs.base_path }}"
-          if [ -n "$BASE_PATH" ]; then
-            npx ng build --base-href "${BASE_PATH}/"
-          else
-            npx ng build --base-href "/"
-          fi
+          BASE_HREF="${BASE_PATH%/}/"
+          npx ng build --base-href "${BASE_HREF}"
 
       - name: Add SPA fallback and .nojekyll for GitHub Pages
         run: |
