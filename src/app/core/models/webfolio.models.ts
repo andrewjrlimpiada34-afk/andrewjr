@@ -145,7 +145,10 @@ export interface ProcessPhoto {
   readonly tiltDeg: number;
 }
 
+export type SocialIcon = 'github' | 'linkedin' | 'facebook';
+
 export interface SocialLink {
+  readonly icon: SocialIcon;
   readonly label: string;
   readonly href?: string;
   readonly toastMessage: string;

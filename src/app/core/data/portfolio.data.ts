@@ -873,16 +873,19 @@ export const INQUIRY_TOPICS: readonly InquiryTopic[] = [
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
+    icon: 'github',
     label: 'GitHub',
     href: 'https://github.com/andrewjrlimpiada34-afk',
     toastMessage: 'Opening GitHub profile',
   },
   {
+    icon: 'linkedin',
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/andrew-limpiada-3299513b7/',
     toastMessage: 'Opening LinkedIn profile',
   },
   {
+    icon: 'facebook',
     label: 'Facebook Page',
     href: 'https://www.facebook.com/profile.php?id=61592241719106',
     toastMessage: 'Opening Facebook Page',
