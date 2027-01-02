@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import {
+  CONTACT_FORM_CONFIG,
   CV_CONFIG,
   FOLDERS_DATA,
   HIGHLIGHTS_DATA,
@@ -374,9 +375,9 @@ describe('Formal Webfolio App', () => {
     expect(document.documentElement.classList.contains('modal-scroll-locked')).toBe(false);
   });
 
-  it('validates and sends a direct message to Gmail via FormSubmit AJAX', async () => {
+  it('validates and sends a direct message to Gmail via Web3Forms', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ success: 'true', message: 'The form was submitted successfully.' }), {
+      new Response(JSON.stringify({ success: true, message: 'Email sent successfully!' }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       })
@@ -434,13 +435,15 @@ describe('Formal Webfolio App', () => {
 
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       const [url, init] = fetchSpy.mock.calls[0];
-      expect(url).toBe(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`);
-      const payload = JSON.parse(String(init?.body));
-      expect(payload.name).toBe('Juan Dela Cruz');
-      expect(payload.email).toBe('juan@example.com');
-      expect(payload.topic).toBe('Technical Workshop');
-      expect(payload._replyto).toBe('juan@example.com');
-      expect(payload._captcha).toBe('false');
+      expect(url).toBe(CONTACT_FORM_CONFIG.endpoint);
+      const formData = init?.body as FormData;
+      expect(formData).toBeInstanceOf(FormData);
+      expect(formData.get('access_key')).toBe(CONTACT_FORM_CONFIG.accessKey);
+      expect(formData.get('name')).toBe('Juan Dela Cruz');
+      expect(formData.get('email')).toBe('juan@example.com');
+      expect(formData.get('replyto')).toBe('juan@example.com');
+      expect(formData.get('topic')).toBe('Technical Workshop');
+      expect(formData.get('botcheck')).toBe('');
 
       const successCard = compiled.querySelector('.form-success-card');
       expect(successCard).toBeTruthy();

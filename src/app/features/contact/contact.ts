@@ -1,7 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { INQUIRY_TOPICS, PROFILE, SOCIAL_LINKS } from '../../core/data/portfolio.data';
+import {
+  CONTACT_FORM_CONFIG,
+  INQUIRY_TOPICS,
+  PROFILE,
+  SOCIAL_LINKS,
+} from '../../core/data/portfolio.data';
 import { InquiryTopic, SocialLink } from '../../core/models/webfolio.models';
 import { InquiryService } from '../../core/services/inquiry.service';
 import { SnackbarService } from '../../core/services/snackbar.service';
@@ -109,27 +114,24 @@ export class ContactComponent {
     this.sending.set(true);
 
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(this.profile.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            topic: topicLabel,
-            message,
-            _subject: `[Webfolio · ${topicLabel}] Message from ${name}`,
-            _replyto: email,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: '',
-          }),
-        }
-      );
+      const formData = new FormData();
+      formData.append('access_key', CONTACT_FORM_CONFIG.accessKey);
+      formData.append('from_name', CONTACT_FORM_CONFIG.fromName);
+      formData.append('subject', `[Webfolio · ${topicLabel}] Message from ${name}`);
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('replyto', email);
+      formData.append('topic', topicLabel);
+      formData.append('message', message);
+      formData.append('botcheck', '');
+
+      const response = await fetch(CONTACT_FORM_CONFIG.endpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
 
       const data = (await response.json().catch(() => ({}))) as {
         success?: boolean | string;
@@ -145,17 +147,8 @@ export class ContactComponent {
         return;
       }
 
-      if (typeof data.message === 'string' && /activat/i.test(data.message)) {
-        this.errorMessage.set(
-          `First-time setup: an activation email was sent to ${this.profile.email}. Click "Activate Form" in Gmail once to enable direct delivery.`
-        );
-        this.fallbackMailto.set(mailtoFallback);
-        this.snackbar.show('Check Gmail to activate form once');
-        return;
-      }
-
       this.errorMessage.set(
-        'Unable to send right now. Please try again or use your mail app below.'
+        data.message || 'Unable to send right now. Please try again or use your mail app below.'
       );
       this.fallbackMailto.set(mailtoFallback);
       this.snackbar.show('Could not send message — please retry.');

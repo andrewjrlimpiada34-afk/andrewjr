@@ -32,6 +32,12 @@ export const PROFILE: ProfileInfo = {
   copyrightYear: 2026,
 };
 
+export const CONTACT_FORM_CONFIG = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '8e99daca-bda0-47eb-980f-75ba80ba2fd7',
+  fromName: 'Andrew Jr. Webfolio',
+} as const;
+
 export const CV_CONFIG: CvConfig = {
   available: true,
   filePath: 'assets/docs/Andrew-B-Limpiada-Jr-CV.pdf',
